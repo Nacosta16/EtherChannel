@@ -21,15 +21,6 @@ It starts with four separate links so Spanning Tree Protocol (STP) can be seen b
 
 ## Network Topology
 
-<!-- Drag your Packet Tracer screenshot here in the GitHub editor -->
-
-```text
- PC1 (VLAN 10) --+                                 +-- PC3 (VLAN 10)
-                 |         Fa0/1 - Fa0/4           |
-                SW1 ============================= SW2
-                 |         Port-channel 1          |
- PC2 (VLAN 20) --+                                 +-- PC4 (VLAN 20)
-```
 
 **Devices Used**
 - 2x Cisco 2960 Switches
