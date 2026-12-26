@@ -21,6 +21,8 @@ It starts with four separate links so Spanning Tree Protocol (STP) can be seen b
 
 ## Network Topology
 
+<img width="1053" height="557" alt="image" src="https://github.com/user-attachments/assets/6052b2a3-a5c2-4a2f-9965-de7841ee30a8" />
+
 
 **Devices Used**
 - 2x Cisco 2960 Switches
