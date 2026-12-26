@@ -47,60 +47,22 @@ It starts with four separate links so Spanning Tree Protocol (STP) can be seen b
 
 **Note:** There is no router in this lab, so PCs only communicate within their own VLAN and do not need a default gateway.
 
-## Configuration
+## Key Commands
 
-### 1. VLANs and Access Ports (SW1 and SW2)
+These are the commands that matter most for this lab, not the full device configuration.
 
-```cisco
-vlan 10
- name SALES
-vlan 20
- name HR
-exit
-interface fa0/10
- switchport mode access
- switchport access vlan 10
-interface fa0/11
- switchport mode access
- switchport access vlan 20
-```
+| Command | Purpose |
+|---|---|
+| `spanning-tree vlan 10,20 root primary` | Makes SW1 the root bridge, so the blocked ports appear on SW2 |
+| `interface range fa0/1 - 4` | Selects all four member links so their settings match |
+| `channel-group 1 mode active` | Adds the links to Port-channel 1 using LACP |
+| `interface port-channel 1` | Configures the bundle as one logical interface |
+| `switchport mode trunk` | Lets the port channel carry multiple VLANs |
+| `switchport trunk allowed vlan 10,20` | Limits the trunk to the VLANs used in this lab |
 
-### 2. Set the Root Bridge (SW1 only)
+**Before the bundle:** `show spanning-tree vlan 10` on SW2 should show one link forwarding and three blocking.
 
-```cisco
-spanning-tree vlan 10,20 root primary
-```
-
-### 3. Four Separate Trunks (SW1 and SW2)
-
-```cisco
-interface range fa0/1 - 4
- switchport mode trunk
- switchport trunk allowed vlan 10,20
-```
-
-Before building the bundle, run `show spanning-tree vlan 10` on SW2. One link should be forwarding and the other three should be blocking.
-
-### 4. Build the EtherChannel (SW1 and SW2)
-
-Shut the member ports down first so the two switches are never running mismatched settings on live links.
-
-```cisco
-interface range fa0/1 - 4
- shutdown
- channel-group 1 mode active
-exit
-interface port-channel 1
- switchport mode trunk
- switchport trunk allowed vlan 10,20
-```
-
-Once both switches are configured, bring the links back up on each one:
-
-```cisco
-interface range fa0/1 - 4
- no shutdown
-```
+**While building it:** Shut down the member ports first, configure both switches, then bring the links back up. This avoids running mismatched settings on live links.
 
 ## Verification
 
